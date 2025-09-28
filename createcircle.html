@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+    <style>
+        div{
+            position: relative;
+            border: solid black 2px;
+            height: 480px;
+            width: 480px;
+            text-align: center;
+            vertical-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="div"></div>
+    
+</body>
+<script>
+    document.getElementById('div').addEventListener('click',function(e){
+       let div = document.createElement('div')
+       div.style.height='250px'
+       div.style.width='250px'
+       div.innerHTML='hello'
+       div.style.border='solid 4px red'
+       div.style.margin='20px'
+       div.style.overflow = 'auto'
+       div.style.position='absolute'
+       div.style.borderRadius='180px'
+        div.style.left = (e.clientX - e.target.getBoundingClientRect().left - 125) + 'px';
+        div.style.top = (e.clientY - e.target.getBoundingClientRect().top - 125) + 'px';
+  
+       document.getElementById('div').appendChild(div);
+       div.innerHTML = e.timeStamp;
+
+    });
+</script>
+</html>

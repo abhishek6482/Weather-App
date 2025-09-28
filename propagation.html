@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul id="outer">
+        
+        <li><img src="https://cdn-icons-png.flaticon.com/512/25/25231.png">github</li>
+        >welcome</li>
+    
+        <li><img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png" alt="python" width="20">python</li>
+        <li><img src="https://cdn-icons-png.flaticon.com/512/226/226777.png" alt="java" width="20">java</li>
+        <li><img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt="javascript" width="20">javaScript</li>
+    </ul>
+    <script>
+        document.querySelector('#outer').addEventListener('click',function(e){
+            e.target.parentNode.remove();
+           
+        })
+        
+    </script>
+</body>
+</html>

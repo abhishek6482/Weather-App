@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 class="one" id="two">welcome to JavaScript</h1>
+    <p id="three">hello javaScript</p>
+    <ul>
+        <li>wy2yw2i</li>
+        <li>sbqwshqnw</li>
+        <li>swishi</li>
+        <li>sqwsu</li>
+        <li>sgqwusih</li>
+    </ul>
+    <ul>
+        <li>hello</li>
+        <li>sbqwshqnw</li>
+        <li>welcome</li>
+        <li>sqwsu</li>
+        <li>sgqwusih</li>
+    </ul>
+    <div class="parent">
+        <div>monday</div>
+        <div>tuesday</div>
+        <div>wednesday</div>
+        <div>thursday</div>
+        <div>friday</div>
+    </div>
+    <div >
+        <div>monday</div>
+        <div>tuesday</div>
+        <div>wednesday</div>
+        <div>thursday</div>
+        <div>friday</div>
+    </div> 
+    <ul class="ul">
+        <li>day</li>
+    </ul>
+    <script>
+   let t= document.getElementById('two')
+    //  temp.style.backgroundColor='red'
+    let p = document.getElementById('three')
+    p.textContent=t.textContent
+    t.setAttribute('class','one two')
+    document.querySelector('#two').style.backgroundColor="purple"
+    let myul = document.querySelector('ul')
+    myul.querySelector('li').textContent="red"
+    let ull = document.querySelectorAll('ul');
+    // To select the first ul using querySelectorAll:
+    let firstUl = ull[1];
+    let firstUlLis = firstUl.querySelectorAll('li');
+    firstUlLis.forEach(function(l){
+        l.style.color = "orange";
+        // l.style.color = "blue";
+    });
+    let parent=document.querySelector('.parent')
+    parent.firstElementChild.innerHTML="sunday"
+    parent.lastElementChild.style.color="green"
+    let c = document.querySelectorAll('.parent');
+    //  c[0].style.backgroundColor="blue"
+    c.forEach(function(z){
+        z.style.backgroundColor="red"
+    })
+    let div = document.createElement('div');
+    div.innerHTML="welcome"
+    div.style.border = "2px solid black";
+    div.style.padding = "10px";
+    div.style.borderBlockColor="green"
+    document.body.appendChild(div) 
+
+    let li=document.createElement('li');
+    li.innerHTML="html"
+    li.style.color="red"
+    let list=document.querySelector('.ul');
+   
+    list.appendChild(li);
+    
+
+
+    
+
+ </script>
+</body>
+ 
+</html>

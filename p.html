@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Voice to Text Converter</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        #result { width: 100%; height: 150px; margin-top: 20px; font-size: 1.2em; }
+        button { padding: 10px 20px; font-size: 1em; }
+    </style>
+</head>
+<body>
+    <h1>Voice to Text Converter</h1>
+    <button id="start">Start Listening</button>
+    <button id="stop" disabled>Stop</button>
+    <textarea id="result" placeholder="Your speech will appear here..." readonly></textarea>
+
+    <script>
+        const startBtn = document.getElementById('start');
+        const stopBtn = document.getElementById('stop');
+        const resultArea = document.getElementById('result');
+
+        let recognition;
+        if ('webkitSpeechRecognition' in window) {
+            recognition = new webkitSpeechRecognition();
+        } else if ('SpeechRecognition' in window) {
+            recognition = new SpeechRecognition();
+        } else {
+            alert('Sorry, your browser does not support Speech Recognition.');
+        }
+
+        function sendToBackend(text) {
+            fetch('http://localhost:3000/api/transcript', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ transcript: text })
+            })
+            .then(res => res.json())
+            .then(data => {
+                // Optionally handle response
+                console.log('Server response:', data);
+            })
+            .catch(err => console.error('Error:', err));
+        }
+
+        if (recognition) {
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+
+            recognition.onresult = function(event) {
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    transcript += event.results[i][0].transcript;
+                }
+                resultArea.value = transcript;
+                // Send transcript to backend
+                sendToBackend(transcript);
+            };
+
+            recognition.onstart = function() {
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+            };
+
+            recognition.onend = function() {
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+            };
+
+            startBtn.onclick = () => recognition.start();
+            stopBtn.onclick = () => recognition.stop();
+        }
+    </script>
+</body>
+</html>

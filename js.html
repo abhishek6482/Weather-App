@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<head>
+    <style>
+        #parent{
+            border:solid 4px black;
+        }
+    </style>
+</head>
+<body>
+    <ul id="parent">
+        <li>list1</li>
+        <li>list2</li>
+        <li>list3</li>
+    </ul>
+    <h1>hello</h1>
+    <h2>world</h2>
+    
+</body>
+<script>
+    document.getElementById('parent').addEventListener('click',function(e){
+        e.target.remove();
+    })
+    let list = document.querySelector('#parent')
+    // list.children[0].style.backgroundColor='blue'
+    for(let i=0;i<list.children.length;i++){
+        // if(i == 1) list.children[i].style.backgroundColor='green'
+        // else list.children[i].style.backgroundColor='grey'
+        list.children[i].addEventListener('click',function(e){
+            e.target.remove();
+        })
+
+        
+    }
+    Array.from(list.children).forEach(function(l){
+        l.style.border = 'solid 2px red';
+        l.style.borderRadius='15px';
+        l.style.backgroundColor='lightblue';
+    });
+
+    const add =document.querySelector('h1');
+    const from = document.querySelector('h2').innerHTML;
+    add.innerHTML = add.innerHTML + " " + from
+
+    const l=document.createElement('li')
+    l.innerHTML ="hulk"
+    l.style.backgroundColor='orange'
+    l.style.borderRadius='15px'
+    document.querySelector('#parent').appendChild(l)
+    document.body.style.backgroundColor='yellow'
+</script>
+</html>

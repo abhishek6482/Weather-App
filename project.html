@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<head>
+</head>
+<style>
+    .first{
+        border: solid black 4px;
+        height: 40px;
+      
+        width: 40px;
+        background-color: aqua;
+    }
+    .third{
+        height: 40px;
+        
+        width: 40px;
+        border: solid black 4px;
+        background-color: orange;
+    }
+    .sec{
+        /* display: inline; */
+        height: 40px;
+
+        width: 40px;
+        border: solid black 4px;
+        background-color: yellow;
+    }
+    .forth{
+       
+        height: 40px;
+        width: 40px;
+        border: solid black 4px;
+        background-color: red;
+    }
+</style>
+<body>
+    <div class="first"></div>
+     <div class="sec"></div>
+    <div class="third"></div>
+    <div class="forth"></div>
+    
+</body>
+<script>
+    document.querySelector('.first').addEventListener('click',function(){
+        document.body.style.backgroundColor='aqua'
+    })
+     document.querySelector('.sec').addEventListener('click',function(){
+        document.body.style.backgroundColor='orange'
+    })
+     document.querySelector('.third').addEventListener('click',function(){
+        document.body.style.backgroundColor='yellow'
+    })
+     document.querySelector('.forth').addEventListener('click',function(){
+        document.body.style.backgroundColor='red'
+    })
+</script>
+
+    
+</body>
+</html>

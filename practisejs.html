@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js</title>
+</head>
+<body>
+    
+</body>
+<script>
+    let div=document.createElement('div')
+    div.setAttribute('id','one')
+    // div.style.backgroundColor='red'
+    div.style.border = "2px solid red";
+    div.style.width = '400px';
+    div.style.height = '400px';
+    div.style.position = 'absolute';
+    div.style.top = '100px';
+    div.style.padding = '10px';
+    div.style.left='100px'
+    document.body.appendChild(div)
+    // document.querySelector('#one').addEventListener('click',function(e){
+    //     e.target.remove()
+    // })
+    let ul = document.createElement('ul')
+    div.appendChild(ul)
+    let li = document.createElement('li')
+    li.innerHTML="html"
+    ul.appendChild(li)
+    let list = document.createElement('li')
+    list.innerHTML="js"
+    ul.appendChild(list)
+    // let img = document.createElement('img');
+
+
+
+</script>
+</html>

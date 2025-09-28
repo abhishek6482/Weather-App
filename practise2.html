@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 style="text-align: center; color: #333399; font-family: Arial, Helvetica, sans-serif; font-size: 2.5rem; margin-top: 40px;">
+        Color changing Button
+    </h1>
+    <button class="blue" style="background-color: blue; color: white; padding: 10px 20px; border: 2px solid #000;">
+        Blue
+    </button>
+    <br>
+    <br>
+    <button class="green" style="background-color: green; color: white; padding: 10px 20px; border: 2px solid #000;">
+        Green
+    </button>
+    <br>
+    <br>
+
+    <button class="red" style="background-color: red; color: white; padding: 10px 20px; border: 2px solid #000;">
+        Red
+    </button>
+
+    <script>
+        document.querySelector('.blue').addEventListener('click',function(e){
+            document.body.style.backgroundColor=e.target.className;
+        })
+        document.querySelector('.green').addEventListener('click',function(e){
+            document.body.style.backgroundColor=e.target.className;
+        })
+        document.querySelector('.red').addEventListener('click',function(e){
+            document.body.style.backgroundColor=e.target.className;
+        })
+    </script>
+    
+</body>
+</html>

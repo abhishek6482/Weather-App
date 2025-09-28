@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="1">
+        hello
+    </h1>
+    <h2 id="2"></h2>
+        <ul>
+            <li>ie</li>
+            <li>qwqh</li>
+            <li>wiu</li>
+        </ul>
+        <div id="parent">
+            <div id="children">
+               wednesday
+            </div>
+            <div id="children">
+                monday
+            </div>
+        </div>
+
+    
+    <script>
+       let one =  document.getElementById('1')
+       let two = document.getElementById('2');
+       two.textContent = one.textContent;
+       document.querySelector('li').style.backgroundColor="red"
+       let ul = document.getElementsByTagName('ul')
+       let t=Array.from(ul)
+       t.forEach(function (l){
+        l.style.backgroundColor="purple";
+       })
+       let parent = document.getElementById('parent')
+       parent.children[1].innerHTML="thursday";
+       const p = document.createElement('p');
+       
+       p.setAttribute('id', 'p');
+        p.textContent = "This is a new paragraph.";
+        document.body.appendChild(p);
+        document.getElementById('p').innerText=" this is changed"
+        document.getElementById('p').style.backgroundColor="purple";
+        let div1 = document.createElement('div')
+        div1.innerHTML="hello everyOne "
+        div1.style.backgroundColor="grey"
+        document.getElementById('parent').appendChild(div1)
+
+
+    </script>
+</body>
+</html>
